@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Pedido de Namoro 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: default;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            max-width: 600px;
+            animation: popIn 0.8s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .hearts-top {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: floatHearts 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHearts {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-sim {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-sim:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-sim:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-nao {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-nao:hover {
+            transform: translateX(20px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-nao:active {
+            transform: translateX(15px);
+        }
+
+        .resultado {
+            display: none;
+            margin-top: 30px;
+            font-size: 24px;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.6s ease-out;
+        }
+
+        /* Animação de corações caindo */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: fall linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .decorative-hearts {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .heart1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .heart2 { top: 20%; right: 10%; animation-delay: 1s; }
+        .heart3 { bottom: 15%; left: 15%; animation-delay: 2s; }
+        .heart4 { bottom: 25%; right: 5%; animation-delay: 1.5s; }
+        .heart5 { top: 50%; left: 2%; animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="decorative-hearts heart1">💕</div>
+    <div class="decorative-hearts heart2">💖</div>
+    <div class="decorative-hearts heart3">💗</div>
+    <div class="decorative-hearts heart4">💝</div>
+    <div class="decorative-hearts heart5">❤️</div>
+
+    <div class="container">
+        <div class="hearts-top">💕 💖 💗</div>
+        <h1>Você quer namorar comigo?</h1>
+        <p class="subtitle">Você é incrível e gostaria de compartilhar minha vida com você...</p>
+        
+        <div class="buttons-container">
+            <button class="btn-sim" onclick="aceitouNamoro()">✨ SIM! ✨</button>
+            <button class="btn-nao" onclick="recusouNamoro()">Não :/</button>
+        </div>
+
+        <div class="resultado" id="resultado"></div>
+    </div>
+
+    <script>
+        function criarCoracoes() {
+            const colors = ['💕', '💖', '💗', '💝', '❤️'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function aceitouNamoro() {
+            const container = document.querySelector('.container');
+            const resultado = document.getElementById('resultado');
+            
+            // Criar muitos corações
+            for (let i = 0; i < 30; i++) {
+                setTimeout(criarCoracoes, i * 100);
+            }
+
+            // Atualizar texto
+            resultado.style.display = 'block';
+            resultado.textContent = '🎉 PARABÉNS! 🎉\n\nVocê tornou meu dia MUITO especial!\n💕 Você é INCRÍVEL! 💕';
+            resultado.innerHTML = '<div style="line-height: 1.8;">🎉 <strong>PARABÉNS!</strong> 🎉<br><br>Você tornou meu dia MUITO especial!<br><br>💕 Você é <strong>INCRÍVEL</strong>! 💕<br><br>Te amo muito! ❤️</div>';
+
+            // Fazer o container pular de alegria
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'jumpJoy 0.6s ease-in-out';
+            }, 10);
+
+            // Desabilitar botões
+            document.querySelectorAll('button').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            });
+        }
+
+        function recusouNamoro() {
+            const btnNao = document.querySelector('.btn-nao');
+            const btnSim = document.querySelector('.btn-sim');
+            
+            // Aumentar o tamanho do botão "SIM"
+            btnSim.style.transform = 'scale(1.3)';
+            
+            // Mover o botão "NÃO" para um lugar aleatório
+            const randomX = (Math.random() - 0.5) * 200;
+            const randomY = (Math.random() - 0.5) * 200;
+            btnNao.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Adicionar uma mensagem engraçada
+            const resultado = document.getElementById('resultado');
+            resultado.style.display = 'block';
+            resultado.textContent = '😅 Você tem certeza? O botão "SIM" está crescendo...';
+        }
+
+        // Adicionar animação de pulo
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes jumpJoy {
+                0%, 100% { transform: translateY(0); }
+                25% { transform: translateY(-30px); }
+                50% { transform: translateY(0); }
+                75% { transform: translateY(-15px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Efeito de movimento de mouse (opcional, para mais interatividade)
+        document.addEventListener('mousemove', (e) => {
+            const container = document.querySelector('.container');
+            const x = (e.clientX / window.innerWidth - 0.5) * 10;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+            container.style.transform = `perspective(1000px) rotateX(${y}deg) rotateY(${x}deg)`;
+        });
+
+        // Remover perspectiva ao sair do mouse
+        document.addEventListener('mouseleave', () => {
+            const container = document.querySelector('.container');
+            container.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+    </script>
+</body>
+</html>
